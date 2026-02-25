@@ -1,0 +1,40 @@
+name: LifeOS
+options:
+  bundleIdPrefix: com.lifeos
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: 1
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+
+targets:
+  LifeOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: LifeOS
+        excludes:
+          - Resources/Assets.xcassets
+    resources:
+      - path: LifeOS/Resources/Assets.xcassets
+    settings:
+      base:
+        INFOPLIST_FILE: LifeOS/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LifeOS/Resources/LifeOS.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: com.lifeos.app
+        PRODUCT_NAME: LifeOS
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+    entitlements:
+      path: LifeOS/Resources/LifeOS.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access:
+          - health-records
